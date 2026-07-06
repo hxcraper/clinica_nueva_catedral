@@ -112,6 +112,34 @@
     pointer-events:none;
   }
 
+  /* Clinical photography treatment: unifies stock photography with a
+     consistent petrol/sky duotone so every image reads as one brand,
+     regardless of source. */
+  .photo{position:relative;overflow:hidden;background:var(--petrol-deep);}
+  .photo img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;
+    filter:saturate(0.86) brightness(1.02);
+  }
+  .photo::after{
+    content:'';
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(155deg, rgba(8,37,48,.5) 0%, rgba(14,58,76,.12) 45%, rgba(111,179,207,.22) 100%);
+    mix-blend-mode:multiply;
+    pointer-events:none;
+  }
+  .photo.no-tint::after{display:none;}
+  .clinic-badge{
+    position:absolute;z-index:2;
+    display:flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--white);
+    background:rgba(8,37,48,.55);
+    backdrop-filter:blur(6px);
+    padding:8px 12px;
+  }
+  .clinic-badge svg{color:var(--gold);flex-shrink:0;}
+
   /* ---------- HEADER ---------- */
   header{
     position:fixed;
@@ -227,10 +255,10 @@
     color:rgba(255,255,255,.55);
   }
   .hero-visual-caption{
-    position:absolute;bottom:26px;left:26px;right:26px;
+    position:absolute;bottom:26px;left:26px;right:26px;z-index:2;
     font-size:12px;letter-spacing:.08em;text-transform:uppercase;
-    color:rgba(255,255,255,.55);
-    border-top:1px solid rgba(255,255,255,.2);
+    color:rgba(255,255,255,.85);
+    border-top:1px solid rgba(255,255,255,.3);
     padding-top:14px;
   }
   .hero-stat-float{
@@ -292,7 +320,7 @@
     box-shadow:var(--shadow);
   }
   .photo-tag{
-    position:absolute;top:16px;left:16px;
+    position:absolute;top:16px;left:16px;z-index:2;
     font-size:11px;letter-spacing:.08em;text-transform:uppercase;
     color:var(--ink-soft);
     background:rgba(255,255,255,.7);
@@ -370,7 +398,7 @@
   }
   .team-photo .initials{
     position:absolute;bottom:16px;left:16px;color:var(--white);
-    font-family:'Fraunces',serif;font-size:26px;z-index:1;
+    font-family:'Fraunces',serif;font-size:26px;z-index:2;
   }
   .team-card h3{font-size:17px;margin-bottom:4px;}
   .team-card .spec{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);font-weight:700;margin-bottom:10px;}
@@ -399,18 +427,16 @@
     grid-template-rows:220px 220px;
     gap:16px;
   }
-  .gallery-item{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--sky-light),#cfe6ec);}
+  .gallery-item{position:relative;overflow:hidden;}
   .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
   .gallery-item:nth-child(3){grid-column:span 2;}
-  .gallery-item:nth-child(4){background:linear-gradient(160deg,var(--petrol),var(--petrol-deep));}
   .gallery-item span{
-    position:absolute;bottom:14px;left:14px;
+    position:absolute;bottom:14px;left:14px;z-index:2;
     font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
     color:var(--white);
     background:rgba(8,37,48,.55);
     padding:6px 10px;
   }
-  .gallery-item:nth-child(3) span, .gallery-item:nth-child(5) span{color:var(--petrol-deep);background:rgba(255,255,255,.75);}
 
   /* ---------- CONTACT ---------- */
   .contact{background:var(--paper);}
@@ -556,7 +582,8 @@
     </div>
     <div class="hero-visual">
       <div class="arch-frame">
-        <div class="hero-visual-inner">
+        <div class="photo" style="height:100%;border-radius:50% 50% 0 0 / 22% 22% 0 0;">
+          <img src="https://images.pexels.com/photos/6627466/pexels-photo-6627466.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Odontólogo especialista atendiendo a un paciente en box de tratamiento" loading="lazy">
           <div class="hero-visual-caption">Odontólogo especialista atendiendo a un paciente · box de tratamiento</div>
         </div>
       </div>
@@ -573,11 +600,13 @@
 <section class="about" id="nosotros">
   <div class="container">
     <div class="about-visual reveal">
-      <div class="about-photo arch-frame">
-        <div class="hero-visual-inner" style="background:linear-gradient(150deg,#dcecf1,#b9dbe4);"><div class="photo-tag" style="top:auto;bottom:16px;">Equipo clínico Nueva Catedral</div></div>
+      <div class="about-photo photo arch-frame">
+        <img src="https://images.pexels.com/photos/5355867/pexels-photo-5355867.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Especialista de Nueva Catedral en box de atención dental" loading="lazy">
+        <div class="photo-tag" style="top:auto;bottom:16px;z-index:2;">Equipo clínico Nueva Catedral</div>
       </div>
-      <div class="about-photo-2">
-        <div class="photo-tag">Instalaciones</div>
+      <div class="about-photo-2 photo">
+        <img src="https://images.pexels.com/photos/33812025/pexels-photo-33812025.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Recepción moderna de la clínica dental" loading="lazy">
+        <div class="photo-tag" style="z-index:2;">Instalaciones</div>
       </div>
     </div>
     <div class="about-copy reveal">
@@ -674,8 +703,9 @@
     </div>
     <div class="reveal">
       <div class="arch-frame" style="border-color:rgba(198,168,104,.35);">
-        <div class="hero-visual-inner" style="aspect-ratio:4/5;background:linear-gradient(150deg,#134a5f,#082530);">
-          <div class="hero-visual-caption" style="color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.15);">Equipamiento de radiografía digital y diagnóstico 3D</div>
+        <div class="photo" style="aspect-ratio:4/5;border-radius:50% 50% 0 0 / 22% 22% 0 0;">
+          <img src="https://images.pexels.com/photos/4687346/pexels-photo-4687346.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Equipamiento de radiografía digital y diagnóstico dental avanzado" loading="lazy">
+          <div class="hero-visual-caption" style="border-color:rgba(255,255,255,.3);">Equipamiento de radiografía digital y diagnóstico 3D</div>
         </div>
       </div>
       <div class="stat-grid">
@@ -697,25 +727,37 @@
     </div>
     <div class="team-grid reveal">
       <div class="team-card">
-        <div class="team-photo"><span class="initials">MF</span></div>
+        <div class="team-photo photo">
+          <img src="https://images.pexels.com/photos/5355715/pexels-photo-5355715.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dra. Marcela Fuentes, especialista en ortodoncia" loading="lazy">
+          <span class="initials">MF</span>
+        </div>
         <h3>Dra. Marcela Fuentes</h3>
         <div class="spec">Ortodoncia</div>
         <p>"Profesional dedicada a entregar tratamientos personalizados utilizando técnicas modernas."</p>
       </div>
       <div class="team-card">
-        <div class="team-photo"><span class="initials">RS</span></div>
+        <div class="team-photo photo">
+          <img src="https://images.pexels.com/photos/5355867/pexels-photo-5355867.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dr. Rodrigo Salinas, especialista en implantología" loading="lazy">
+          <span class="initials">RS</span>
+        </div>
         <h3>Dr. Rodrigo Salinas</h3>
         <div class="spec">Implantología</div>
         <p>"Enfocado en devolver funcionalidad y estética con precisión quirúrgica."</p>
       </div>
       <div class="team-card">
-        <div class="team-photo"><span class="initials">CV</span></div>
+        <div class="team-photo photo">
+          <img src="https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dra. Carolina Vidal, especialista en estética dental" loading="lazy">
+          <span class="initials">CV</span>
+        </div>
         <h3>Dra. Carolina Vidal</h3>
         <div class="spec">Estética Dental</div>
         <p>"Diseña sonrisas armoniosas cuidando cada detalle estético."</p>
       </div>
       <div class="team-card">
-        <div class="team-photo"><span class="initials">JT</span></div>
+        <div class="team-photo photo">
+          <img src="https://images.pexels.com/photos/12745979/pexels-photo-12745979.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dr. Javier Toro, especialista en odontopediatría" loading="lazy">
+          <span class="initials">JT</span>
+        </div>
         <h3>Dr. Javier Toro</h3>
         <div class="spec">Odontopediatría</div>
         <p>"Crea experiencias cómodas y seguras para los pacientes más pequeños."</p>
@@ -759,11 +801,26 @@
       <h2>Conoce nuestros espacios</h2>
     </div>
     <div class="gallery-grid reveal">
-      <div class="gallery-item"><span>Recepción</span></div>
-      <div class="gallery-item"><span>Box dental</span></div>
-      <div class="gallery-item"><span>Equipamiento</span></div>
-      <div class="gallery-item"><span>Profesionales en atención</span></div>
-      <div class="gallery-item"><span>Pacientes felices</span></div>
+      <div class="gallery-item photo">
+        <img src="https://images.pexels.com/photos/33812025/pexels-photo-33812025.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Recepción de la clínica dental Nueva Catedral" loading="lazy">
+        <span>Recepción</span>
+      </div>
+      <div class="gallery-item photo">
+        <img src="https://images.pexels.com/photos/6812480/pexels-photo-6812480.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Box dental equipado con sillón y luz de examen" loading="lazy">
+        <span>Box dental</span>
+      </div>
+      <div class="gallery-item photo">
+        <img src="https://images.pexels.com/photos/9062526/pexels-photo-9062526.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Equipamiento odontológico moderno" loading="lazy">
+        <span>Equipamiento</span>
+      </div>
+      <div class="gallery-item photo">
+        <img src="https://images.pexels.com/photos/5355715/pexels-photo-5355715.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Especialista atendiendo a un paciente" loading="lazy">
+        <span>Profesionales en atención</span>
+      </div>
+      <div class="gallery-item photo">
+        <img src="https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Paciente feliz mostrando su sonrisa tras el tratamiento" loading="lazy">
+        <span>Pacientes felices</span>
+      </div>
     </div>
   </div>
 </section>
